@@ -1,0 +1,18 @@
+.aries_numeta/
+__pycache__/
+*.pyc
+.test_venv/
+.venv/
+.ruff_cache/
+.pytest_cache/
+/bench/
+/debug/
+/test/
+/dist/
+/build/
+*.egg-info/
+.cache/
+
+# Manuscript package is distributed separately from the code repository.
+/paper/
+/*.zip

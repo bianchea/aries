@@ -1,0 +1,53 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "aries"
+version = "1.1.0"
+description = "Command-line resonance Raman and RROA spectrum simulator"
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [
+  { name = "Andrea Bianchi" },
+]
+requires-python = ">=3.11"
+dependencies = [
+  "numpy>=1.23.5",
+  "scipy>=1.10",
+  "geometric>=1.1",
+  "threadpoolctl>=3.1",
+]
+classifiers = [
+  "Development Status :: 2 - Pre-Alpha",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "License :: OSI Approved :: MIT License",
+]
+
+[project.optional-dependencies]
+symbolic = ["symengine>=0.11", "opt_einsum>=3.3"]
+test = ["pytest>=7.4"]
+dev = ["build>=1.0", "ruff>=0.6", "twine>=5.0"]
+
+[project.scripts]
+aries = "aries.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["aries"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+  "/aries",
+  "/tests/*.py",
+  "/tests/data.npz",
+  "/README.md",
+  "/LICENSE",
+  "/pyproject.toml",
+  "/.github/workflows",
+]
