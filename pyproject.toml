@@ -1,0 +1,40 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "aries"
+version = "2.0.0"
+description = "Generic vibronic Gaussian response engine with strict INI input"
+readme = "README.md"
+license = "MIT"
+authors = [
+  { name = "Andrea Bianchi" },
+]
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.23",
+  "scipy>=1.9",
+  "threadpoolctl>=3.1",
+  "geometric>=1.1",
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+]
+
+[project.scripts]
+aries = "aries.cli:main"
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["aries"]
+
+[tool.hatch.build.targets.sdist]
+include = ["/aries", "/pyproject.toml", "/README.md", "/docs", "/tests", "/examples"]
